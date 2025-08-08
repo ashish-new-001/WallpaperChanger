@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Example structure, adapt to your existing layout -->
+<!-- In app/src/main/res/layout/activity_main.xml -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <!-- ... your existing EditText for interval value ... -->
+    <EditText
+        android:id="@+id/intervalValueEditText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Interval Value (e.g., 15)"
+        android:inputType="number" />
+
+    <!-- ... your AutoCompleteTextView for interval unit ... -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+        android:layout_marginTop="8dp">
+        <AutoCompleteTextView
+            android:id="@+id/intervalUnitSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="none"
+            android:hint="Interval Unit"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- ... your Button for selecting folder ... -->
+    <Button
+        android:id="@+id/selectFolderButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Select Wallpaper Folder" />
+
+    <!-- ... your TextView for selected folder ... -->
+    <TextView
+        android:id="@+id/selectedFolderTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="No folder selected" />
+
+    <!-- NEW: EditText for Hugging Face API Token -->
+    <EditText
+        android:id="@+id/huggingFaceApiTokenEditText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:hint="Hugging Face API Token (Optional)"
+        android:inputType="textPassword" />
+    <!-- Using textPassword hides the input, common for tokens -->
+    <!-- You could also use textVisiblePassword with a toggle icon -->
+
+    <!-- Your Save Button -->
+    <Button
+        android:id="@+id/saveSettingsButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="24dp"
+        android:text="Save and Apply Settings" />
+
+</LinearLayout>
